@@ -31,7 +31,7 @@ LAR="$(awk '/laravel_token/{print $6"="$7}' "$JAR")"
 XSRAW="$(awk '/XSRF-TOKEN/{print $7}' "$JAR" | tail -1)"
 XSDEC="$(python3 -c "import urllib.parse,sys;print(urllib.parse.unquote(sys.argv[1]))" "$XSRAW")"
 
-COMMON=(-sS -m 30
+COMMON=(-sS -m 90
   -H "Accept: application/json" -H "X-Requested-With: XMLHttpRequest"
   -H "X-XSRF-TOKEN: $XSDEC" -H "Referer: $BASE/prospects"
   -H "Cookie: $SESSION; $LAR; XSRF-TOKEN=$XSRAW")
